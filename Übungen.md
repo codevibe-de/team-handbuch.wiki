@@ -106,9 +106,13 @@ Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizier
 
 ## Übung 4 — MCP-Server `kb-search` (30 Min.)
 
-1. Einen MCP-Server `tools/kb_search.py` bauen lassen: offizielles MCP-Python-SDK ab Version 2 (`MCPServer`, in 1.x hieß
-   es `FastMCP`), Abhängigkeiten als Inline-Metadaten (PEP 723), gestartet mit `uv run`. Tools: `search_notes`
-   (Volltextsuche mit Treffer-Ausschnitt), `backlinks` (wer verlinkt eine Notiz) und `list_tags`.
+Wir brauchen einen MCP-Server, um das Wissen im Team zur Verfügung zu stellen.
+
+1. Einen MCP-Server `tools/kb_search.py` bauen lassen:
+    - offizielles MCP-Python-SDK ab Version 2 (`MCPServer`, in 1.x hieß es `FastMCP`)
+    - Abhängigkeiten als Inline-Metadaten (PEP 723), gestartet mit `uv run`.
+    - Tools: `search_notes` (Volltextsuche mit Treffer-Ausschnitt), `backlinks` (wer verlinkt eine Notiz) und
+      `list_tags`.
 2. Im Projekt einbinden über `.mcp.json`, mit `/mcp` prüfen.
 3. Im User-Scope einbinden (`claude mcp add --scope user …` mit absolutem Pfad), dann in einem **anderen** Projekt
    fragen: „Was sagt unser Handbuch zu Permissions?“
@@ -126,6 +130,8 @@ Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizier
 - **Musterlösung:** `04-mcp`
 
 ## Übung 5 — Skill `ingest` (15 Min.)
+
+Nun wollen wir einen Skill bauen, der die Verarbeitung der Inbox standardisiert durchführt.
 
 1. Den Ablauf aus Übung 1 als Skill `.claude/skills/ingest/SKILL.md` festhalten: Eingang lesen und einordnen, Notiz
    schreiben oder ergänzen, verlinken, `index.md` nachziehen, Eingang archivieren, `kb-check` laufen lassen.
