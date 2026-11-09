@@ -63,6 +63,7 @@ Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizier
 2. Permissions in `.claude/settings.json` setzen (z.B. mit dem `/update-config` Skill):
   * Schreiben in `notes/`, `inbox/` und `archive/` erlauben
   * alles unter `.obsidian/` verbieten
+  * `.env`-Dateien nicht lesen lassen, auch `.env.local` und Co.
   * Hinweis: Pfade relativ zum Projekt beginnen mit `/`, also `Edit(/notes/**)`.
 3. Unter macOS, Linux oder WSL2: `/sandbox` einschalten. Unter nativem Windows gibt es keine Sandbox — dort reichen die Permissions.
 4. Zwei weitere Eingänge per Prompt verarbeiten und prüfen, ob die Regeln greifen.
