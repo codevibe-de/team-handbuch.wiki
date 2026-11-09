@@ -28,17 +28,25 @@ Die Zeiten sind Obergrenzen. Nach jeder Übung lohnt dieselbe Frage: Was davon g
 
 ## Übung 2 — `kb-check` per Spec bauen (35 Min.)
 
-Ein Prüfwerkzeug für die Notizen, erst spezifiziert, dann gebaut:
+Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizieren, dann wird gebaut:
 
-1. Mit OpenSpec (installiert laut [README](https://github.com/codevibe-de/team-handbuch#voraussetzungen), dann `openspec init`, dann `/opsx:propose`) oder im Plan Mode eine Spec schreiben lassen für `tools/kb_check.py` (Aufruf `uv run tools/kb_check.py [Pfad …]`, ohne Pfad `notes/`; Exit-Code 0, wenn alles in Ordnung ist, sonst 1). Geprüft werden soll: Frontmatter mit den Pflichtfeldern `titel`, `typ`, `tags`, `stand`; erlaubte Werte für `typ`; keine H1-Überschrift; keine Wikilinks ins Leere; keine verwaisten Notizen, die weder `index.md` noch eine andere Notiz verlinkt.
-2. Spec lesen und nachschärfen — siehe **Prüfen**. Bei OpenSpec liegt sie unter `openspec/changes/<name>/specs/kb-check/spec.md`, im Plan Mode ist es der Plan.
+1. Mit OpenSpec erst `openspec init` im Terminal, dann in Claude `/opsx:explore` -- oder im Plan Mode eine Spec schreiben lassen.
+2. Wir wollen:
+   * Aufruf `uv run tools/kb_check.py [Pfad …]`, ohne Pfad `notes/`
+   * Exit-Code 0, wenn alles in Ordnung ist, sonst 1).
+   * geprüft werden soll: Frontmatter mit den Pflichtfeldern `titel`, `typ`, `tags`, `stand`; erlaubte Werte für `typ`
+   * keine H1-Überschrift
+   * keine Wikilinks ins Leere
+   * keine verwaisten Notizen, die weder `index.md` noch eine andere Notiz verlinkt
+3. Spec dann mit `/opsx:propose` bauen lassen
+4. Spec lesen und nachschärfen — siehe **Prüfen**. Bei OpenSpec liegt sie unter `openspec/changes/<name>/specs/kb-check/spec.md`, im Plan Mode ist es der Plan.
    - Fragt bei jeder Regel: Gibt es ein Szenario, das durchgeht, und eines, das scheitert? Was ist mit Sonderformen? Was passiert bei kaputter Eingabe — meldet das Werkzeug einen Fehler, oder stürzt es ab?
    - Erst fünf Minuten selbst suchen, dann Claude fragen: „Welche Fälle regelt diese Spec nicht? Liste sie als Fragen auf und entscheide nichts selbst.“ Was hat Claude gefunden, was ihr nicht — und umgekehrt?
    - Erst dann umsetzen lassen, mit Tests.
-3. Absichern mit `/goal`:
+5. Absichern mit `/goal`:
    `/goal uv run pytest ist grün und uv run tools/kb_check.py notes/ meldet keine Fehler; zeige beide Ausgaben; höchstens 20 Runden`
    In den vorhandenen Notizen steckt ein Fehler, den das Werkzeug finden soll.
-4. Mit `/diff` die Änderungen ansehen, dann `/code-review`.
+6. Mit `/diff` die Änderungen ansehen, dann `/code-review`.
 
 - **Vorher tippen:** Welchen Fall wird die erste Fassung der Spec vergessen?
 - **Warum:** Erst aufschreiben, dann bauen lassen. Und `/goal` braucht eine objektive Prüfung — jetzt gibt es eine.
