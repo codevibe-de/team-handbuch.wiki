@@ -59,7 +59,7 @@ Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizier
 
 ## Übung 3 — Regeln und Grenzen (25 Min.)
 
-1. Regeln (/Rules/) in `.claude/rules/` anlegen: `notizen.md` (Frontmatter, kein H1, Dateinamen in kebab-case, Sprache Deutsch, Verlinkung) und `quellen.md` (jede Aussage mit Quelle, Protokolle bleiben unverändert, Widersprüche nicht überschreiben).
+1. Regeln (*Rules*) in `.claude/rules/` anlegen: `notizen.md` (Frontmatter, kein H1, Dateinamen in kebab-case, Sprache Deutsch, Verlinkung) und `quellen.md` (jede Aussage mit Quelle, Protokolle bleiben unverändert, Widersprüche nicht überschreiben).
 2. Permissions in `.claude/settings.json` setzen (z.B. mit dem `/update-config` Skill):
   * Schreiben in `notes/`, `inbox/` und `archive/` erlauben
   * alles unter `.obsidian/` verbieten
