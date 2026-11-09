@@ -30,8 +30,9 @@ Die Zeiten sind Obergrenzen. Nach jeder Übung lohnt dieselbe Frage: Was davon g
 
 Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizieren, dann wird gebaut:
 
-1. Mit OpenSpec erst `openspec init` im Terminal, dann in Claude `/opsx:explore` -- oder im Plan Mode eine Spec schreiben lassen.
-2. Wir wollen:
+1. Mit OpenSpec erst `openspec init` im Terminal, oder die Dateien aus dem 02er Branch ziehen:
+   `git restore --source=02-kb-check -- .claude/commands/opsx '.claude/skills/openspec-*'`
+2. dann in Claude `/opsx:explore` -- oder im Plan Mode eine Spec schreiben lassen. Wir wollen:
    * Aufruf `uv run tools/kb_check.py [Pfad …]`, ohne Pfad `notes/`
    * Exit-Code 0, wenn alles in Ordnung ist, sonst 1).
    * geprüft werden soll: Frontmatter mit den Pflichtfeldern `titel`, `typ`, `tags`, `stand`; erlaubte Werte für `typ`
