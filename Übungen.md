@@ -58,7 +58,7 @@ Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizier
     - Erst fünf Minuten selbst suchen, dann Claude fragen: „Welche Fälle regelt diese Spec nicht? Liste sie als Fragen
       auf und entscheide nichts selbst.“ Was hat Claude gefunden, was ihr nicht — und umgekehrt?
     - Erst dann umsetzen lassen, mit Tests.
-5. Absichern mit `/goal`:
+5. Absichern mit `/goal`. Dafür in den auto mode wechseln, sonst fragt Claude weiter nach:
    `/goal uv run pytest ist grün und uv run tools/kb_check.py notes/ meldet keine Fehler; zeige beide Ausgaben; höchstens 20 Runden`
    In den vorhandenen Notizen steckt ein Fehler, den das Werkzeug finden soll.
 6. Mit `/diff` die Änderungen ansehen, dann `/code-review`.
@@ -241,7 +241,7 @@ Hauptgespräch aufrufen — automatisch über die Beschreibung und gezielt mit `
    cp ../team-handbuch.wiki/abnahme-inbox/*.md inbox/
    ```
 
-2. `/loop 5m /ingest` die Inbox überwachen lassen.
+2. In den auto mode wechseln, sonst fragt Claude weiter nach. Dann mit `/loop 5m /ingest` die Inbox überwachen lassen.
 3. Absichern:
    `/goal inbox/ ist leer und uv run tools/kb_check.py notes/ meldet keine Fehler; zeige die Ausgabe; höchstens 30 Runden`
 4. Zum Schluss `/code-review` über alle Änderungen des Tages, dann committen.
