@@ -42,15 +42,15 @@ Team, was bleibt persönlich? Notiert Zeit und Kontextverbrauch im [Messblatt](#
 Wir erstellen das Prüfwerkzeug "kb_check.py" für die Notizen, erst spezifizieren, dann wird gebaut:
 
 1. Mit OpenSpec erst `openspec init` im Terminal, oder die Dateien aus dem 02er Branch ziehen:
-   `git restore --source=02-kb-check -- .claude/commands/opsx '.claude/skills/openspec-*'`
-2. dann in Claude `/opsx:explore` -- oder im Plan Mode eine Spec schreiben lassen. Wir wollen:
+   `git restore --source=origin/02-kb-check -- '.claude/skills/openspec-*'`
+2. dann in Claude `/openspec-explore` -- oder im Plan Mode eine Spec schreiben lassen. Wir wollen:
     * Aufruf `uv run tools/kb_check.py [Pfad …]`, ohne Pfad `notes/`
     * Exit-Code 0, wenn alles in Ordnung ist, sonst 1).
     * geprüft werden soll: Frontmatter mit den Pflichtfeldern `titel`, `typ`, `tags`, `stand`; erlaubte Werte für `typ`
     * keine H1-Überschrift
     * keine Wikilinks ins Leere
     * keine verwaisten Notizen, die weder `index.md` noch eine andere Notiz verlinkt
-3. Spec dann mit `/opsx:propose` bauen lassen
+3. Spec dann mit `/openspec-propose` bauen lassen
 4. Spec lesen und nachschärfen — siehe **Prüfen**. Bei OpenSpec liegt sie unter
    `openspec/changes/<name>/specs/kb-check/spec.md`, im Plan Mode ist es der Plan.
     - Fragt bei jeder Regel: Gibt es ein Szenario, das durchgeht, und eines, das scheitert? Was ist mit Sonderformen?
